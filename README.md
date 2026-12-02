@@ -38,13 +38,14 @@ Open [the local demo](http://127.0.0.1:8768/). The site requires no dependency i
 | `script.js` | Page rendering and navigation |
 | `images/` | Local stock photos, illustrations and branding assets |
 
-## Stock photography
+## Stock media
 
 - [Dental visit photo](https://www.pexels.com/photo/a-woman-on-a-dental-chair-7803063/)
 - [Empty treatment room photo](https://www.pexels.com/photo/a-dental-chair-in-a-clinic-4269265/)
+- [Dental clinic footage by Tima Miroshnichenko](https://www.pexels.com/video/a-view-of-dental-clinic-5356842/)
 - [Pexels License](https://www.pexels.com/license/)
 
-The photos are illustrative and show stock models and premises.
+The photos and video are illustrative and show stock models and premises. The muted video loads and starts when it comes into view. Visitors with reduced motion can start it manually.
 
 ## Footer
 

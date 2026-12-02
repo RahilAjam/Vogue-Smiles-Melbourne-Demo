@@ -57,7 +57,13 @@ window.SITE_DATA = {
     photo: "images/treatment-room.avif",
     photoAlt: "Stock photo of an empty dental treatment room",
     photoFallback: "images/care.svg",
-    photoFallbackAlt: "Abstract illustration of a dental smile detail"
+    photoFallbackAlt: "Abstract illustration of a dental smile detail",
+    video: {
+      src: "images/dental-clinic.mp4?v=2",
+      label: "Stock video of a dental treatment room",
+      playLabel: "Play dental clinic video",
+      caption: "Illustrative footage of a dental treatment room."
+    }
   },
 
   treatments: [
@@ -72,9 +78,24 @@ window.SITE_DATA = {
   team: {
     eyebrow: "MEET THE DENTIST",
     title: "Dr Zenaidy Castro",
-    intro: "Vogue Smiles Melbourne introduces Dr Castro as its principal dentist. Outside the practice, Dr Castro works in painting and fine-art photography.",
+    intro: "Dr Castro is the founder and principal dentist of Vogue Smiles Melbourne. Her interest in art and aesthetics drew her to cosmetic dentistry.",
+    bio: "Outside the practice, she paints abstract and landscape pieces and works in fine-art photography.",
+    bioLink: "https://www.drzenaidycastro.com.au/dr-zenaidy-castro/",
+    bioLabel: "Read her full bio",
+    artworkLink: "https://www.heartandsoulwhisperer.com.au/",
+    artworkLabel: "Explore her artwork",
     photo: "images/portrait.svg",
-    photoAlt: "Abstract portrait illustration"
+    photoAlt: "",
+    photoCaption: "Illustration for this demo."
+  },
+
+  gallery: {
+    title: "Before & after",
+    intro: "See cases from the clinic’s galleries. Individual treatment outcomes vary.",
+    links: [
+      { label: "Smile makeover gallery", url: "https://www.drzenaidycastro.com.au/before-and-after-smile-makeovers/" },
+      { label: "Porcelain veneer gallery", url: "https://www.drzenaidycastro.com.au/porcelain-veneers-before-and-after/" }
+    ]
   },
 
   faq: [
@@ -190,7 +211,8 @@ window.SITE_DATA = {
     mapTitle: "Illustration representing the Melbourne CBD location",
     mapEmpty: "[Add a verified location]",
 
-    demoCredit: "Demo website by Rahil Ajam | [Add demo phone number]",
+    demoCredit: "Demo website by Rahil Ajam",
+    demoEmail: "aether.webstudio@gmail.com",
     footerExplore: "Explore",
     footerServices: "Treatments",
     footerContact: "Contact",

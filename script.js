@@ -256,8 +256,15 @@
     actionLink("#booking", "link", esc(l.aboutLink || l.navBook) + icon("arrow")) +
     "</div>" +
     '<figure class="about__media" data-reveal>' +
-    featureImage(about.photo, about.photoAlt, about.photoFallback, about.photoFallbackAlt,
-      'width="800" height="600" loading="lazy" decoding="async" referrerpolicy="no-referrer"') +
+    (about.video && hasValue(about.video.src)
+      ? '<div class="practice-film">' +
+        featureImage(about.photo, about.photoAlt, about.photoFallback, about.photoFallbackAlt, 'width="800" height="600" loading="lazy"') +
+        '<button class="btn practice-film__play" type="button">' + esc(about.video.playLabel) + '</button>' +
+        '<video controls playsinline muted loop hidden tabindex="0" width="640" height="360" poster="' + esc(about.photo || "") +
+        '" aria-label="' + esc(about.video.label) + '" data-src="' + esc(about.video.src) + '"></video></div>' +
+        (hasValue(about.video.caption) ? '<figcaption>' + esc(about.video.caption) + '</figcaption>' : "")
+      : featureImage(about.photo, about.photoAlt, about.photoFallback, about.photoFallbackAlt,
+        'width="800" height="600" loading="lazy" decoding="async" referrerpolicy="no-referrer"')) +
     "</figure></div></section>";
 
   /* care team — inverse band */
@@ -267,15 +274,33 @@
     (hasValue(team.eyebrow) ? '<p class="section-label eyebrow--light">' + esc(team.eyebrow) + "</p>" : "") +
     "<h2>" + esc(team.title || l.teamTitle) + "</h2>" +
     '<p class="team__intro">' + esc(team.intro || "") + "</p>" +
+    (hasValue(team.bio) ? '<p class="team__intro">' + esc(team.bio) + "</p>" : "") +
     (team.points && team.points.length
       ? '<ul class="tick-list tick-list--light">' + team.points.map(function (p) {
           return "<li>" + icon("check") + "<span>" + esc(p) + "</span></li>";
         }).join("") + "</ul>"
       : "") +
+    (team.bioLink || team.artworkLink
+      ? '<div class="btn-row">' +
+        actionLink(httpUrl(team.bioLink), "btn", esc(team.bioLabel || "")) +
+        actionLink(httpUrl(team.artworkLink), "btn btn--outline", esc(team.artworkLabel || "")) +
+        "</div>"
+      : "") +
     "</div>" +
     '<figure class="team__media" data-reveal>' +
     (hasValue(team.photo) ? '<img src="' + esc(team.photo) + '" alt="' + esc(team.photoAlt || "") + '" width="640" height="800" loading="lazy">' : "") +
+    (hasValue(team.photo) && hasValue(team.photoCaption) ? "<figcaption>" + esc(team.photoCaption) + "</figcaption>" : "") +
     "</figure></div></section>";
+
+  var gallery = data.gallery;
+  if (gallery && gallery.links && gallery.links.length) {
+    html += '<section class="section gallery" id="gallery"><div class="wrap">' +
+      head("", gallery.title, gallery.intro) +
+      '<div class="gallery__links">' +
+      gallery.links.map(function (item) {
+        return actionLink(httpUrl(item.url), "gallery__link", "<span>" + esc(item.label) + "</span>" + icon("arrow"));
+      }).join("") + "</div></div></section>";
+  }
 
   /* Booking links use the practice's published contact channels. */
   html += '<section class="section lead" id="booking"><div class="wrap"><div class="lead__inner">' +
@@ -337,7 +362,8 @@
     (data.media && hasValue(data.media.credit)
       ? '<p class="footer__credit">' + esc(data.media.credit) + "</p>"
       : "") +
-    (hasValue(l.demoCredit) ? '<p class="footer__credit">' + esc(l.demoCredit) + "</p>" : "") +
+    (hasValue(l.demoCredit) ? '<p class="footer__credit">' + esc(l.demoCredit) +
+      (hasValue(l.demoEmail) ? " | " + actionLink("mailto:" + l.demoEmail, "", esc(l.demoEmail)) : "") + "</p>" : "") +
     "</div></footer>";
 
   app.innerHTML = html;
@@ -349,6 +375,36 @@
     if (image.complete && !image.naturalWidth) useFallback();
     else image.addEventListener("error", useFallback, { once: true });
   });
+
+  var practiceFilm = app.querySelector(".practice-film");
+  if (practiceFilm) {
+    var playFilm = practiceFilm.querySelector("button");
+    var clip = practiceFilm.querySelector("video");
+    var poster = practiceFilm.querySelector("img");
+    var filmObserver;
+    function startFilm(manual) {
+      if (filmObserver) filmObserver.disconnect();
+      if (!clip.hasAttribute("src")) clip.src = clip.dataset.src;
+      clip.muted = true;
+      clip.hidden = false;
+      if (poster) poster.hidden = true;
+      if (manual) clip.focus();
+      playFilm.hidden = true;
+      clip.play().catch(function () {
+        if (manual) return;
+        clip.hidden = true;
+        if (poster) poster.hidden = false;
+        playFilm.hidden = false;
+      });
+    }
+    playFilm.addEventListener("click", function () { startFilm(true); });
+    if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      filmObserver = new IntersectionObserver(function (entries) {
+        if (entries[0].intersectionRatio >= 0.35) startFilm(false);
+      }, { threshold: 0.35 });
+      filmObserver.observe(practiceFilm);
+    }
+  }
 
   /* sticky mobile action bar */
   bar.innerHTML =
