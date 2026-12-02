@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Local browser testing and screenshots
+/.playwright/
+/.playwright-cli/
+/screenshots/
+
+# Local configuration
+.env
+.env.*
+!.env.example

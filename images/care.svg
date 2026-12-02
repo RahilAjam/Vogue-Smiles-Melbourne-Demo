@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800" fill="none" role="img" aria-label="Abstract smile study">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe5f1"/>
+      <stop offset="1" stop-color="#ead8bd"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="800" fill="url(#paper)"/>
+  <path d="M60 740V420a260 260 0 0 1 520 0v320z" fill="#faf8fa"/>
+  <path d="M60 740V420a260 260 0 0 1 520 0v320z" stroke="#ad87b5" stroke-opacity="0.5" stroke-width="1.5"/>
+
+  <path d="M170 470c64 118 236 118 300 0" stroke="#704779" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#fffdf9" stroke="#d8c3a4" stroke-width="2">
+    <rect x="208" y="472" width="52" height="62" rx="12"/>
+    <rect x="270" y="492" width="52" height="62" rx="12"/>
+    <rect x="332" y="492" width="52" height="62" rx="12"/>
+    <rect x="394" y="472" width="52" height="62" rx="12"/>
+  </g>
+  <path d="M170 470c64 118 236 118 300 0" stroke="#704779" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="470" cy="360" r="70" stroke="#ad87b5" stroke-opacity="0.4" stroke-width="1.5"/>
+  <circle cx="470" cy="360" r="42" stroke="#ad87b5" stroke-opacity="0.3" stroke-width="1.5"/>
+</svg>
